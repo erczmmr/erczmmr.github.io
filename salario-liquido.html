@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de Salário Líquido 2026 (com nova isenção do IR até R$ 5 mil)</title><meta name="description" content="Calcule seu salário líquido 2026: desconto de INSS, IRRF com a isenção até R$ 5.000 da Lei 15.270/2025 e dependentes. Grátis e sem cadastro.">
+<link rel="canonical" href="https://erczmmr.github.io/salario-liquido.html"><link rel="stylesheet" href="assets/style.css">
+<meta property="og:title" content="Calculadora de Salário Líquido 2026 (com nova isenção do IR até R$ 5 mil)"><meta property="og:description" content="Calcule seu salário líquido 2026: desconto de INSS, IRRF com a isenção até R$ 5.000 da Lei 15.270/2025 e dependentes. Grátis e sem cadastro."><meta property="og:type" content="website"><meta property="og:url" content="https://erczmmr.github.io/salario-liquido.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quem ganha R$ 5.000 paga Imposto de Renda em 2026?","acceptedAnswer":{"@type":"Answer","text":"Não. Com a Lei 15.270/2025, quem recebe até R$ 5.000 por mês tem o imposto retido zerado a partir de janeiro de 2026."}},{"@type":"Question","name":"O INSS é descontado antes do Imposto de Renda?","acceptedAnswer":{"@type":"Answer","text":"Sim. O INSS é calculado sobre o salário bruto e depois abatido da base de cálculo do Imposto de Renda."}},{"@type":"Question","name":"Quanto desconta de INSS quem ganha um salário mínimo?","acceptedAnswer":{"@type":"Answer","text":"Em 2026, o desconto sobre o salário mínimo de R$ 1.621,00 é de R$ 121,58 (7,5%)."}}]}</script></head><body>
+<header><a class="logo" href="./">Calculadora CLT</a><nav aria-label="Calculadoras"><a href="salario-liquido.html">Salário líquido</a><a href="rescisao.html">Rescisão</a><a href="ferias.html">Férias</a><a href="decimo-terceiro.html">13º salário</a><a href="hora-extra.html">Hora extra</a></nav></header>
+<main><h1>Calculadora de salário líquido 2026</h1><p class="sub">Descubra quanto cai na conta depois do INSS e do Imposto de Renda, já com a isenção até R$ 5.000.</p>
+<section class="card" aria-label="Calculadora">
+<form id="calc"><label>Salário bruto (R$)<input type="number" name="bruto" inputmode="decimal" step="0.01" min="0" value="3000" required></label>
+<label>Dependentes no IR<input type="number" name="deps" inputmode="decimal" step="1" min="0" value="0"></label>
+<label>Outros descontos (R$)<input type="number" name="outros" inputmode="decimal" step="0.01" min="0" value="0"></label><button type="submit">Calcular</button></form>
+<div id="resultado" tabindex="-1" aria-live="polite" hidden></div>
+<p class="aviso">Estimativa com as tabelas oficiais de 2026. Não substitui o cálculo do RH ou de um contador.</p></section>
+<script src="assets/calc.js"></script><script>window.calcular=function (v) {
+    const r = CLT.salarioLiquido(v.bruto, v.deps, v.outros);
+    return { linhas: [['Salário bruto', r.bruto], ['INSS', -r.inss], ['Imposto de Renda', -r.irrf], ['Outros descontos', -r.outros], ['Salário líquido', r.liquido, 1]],
+      nota: r.irrf === 0 && v.bruto <= 5000 ? 'Isento de IR: salário até R$ 5.000 (Lei 15.270/2025).' : '' };
+  };</script><script src="assets/app.js"></script>
+<h2>Como o salário líquido é calculado</h2>
+<p>O salário líquido é o bruto menos três descontos principais: <strong>INSS</strong>, <strong>Imposto de Renda retido na fonte (IRRF)</strong> e outros descontos (vale-transporte, plano de saúde, pensão). A ordem importa: primeiro sai o INSS, e o IR é calculado sobre o que sobra.</p>
+<h2>Tabela do INSS 2026 (empregado CLT)</h2>
+<p>O desconto é progressivo: cada alíquota vale só para a parte do salário dentro da faixa.</p>
+<table><tr><th>Faixa de salário</th><th>Alíquota</th></tr>
+<tr><td>Até R$ 1.621,00</td><td>7,5%</td></tr><tr><td>R$ 1.621,01 a R$ 2.902,84</td><td>9%</td></tr>
+<tr><td>R$ 2.902,85 a R$ 4.354,27</td><td>12%</td></tr><tr><td>R$ 4.354,28 a R$ 8.475,55</td><td>14%</td></tr></table>
+<p>Acima do teto de R$ 8.475,55, o desconto para em R$ 988,09.</p>
+<h2>Imposto de Renda 2026: isenção até R$ 5.000</h2>
+<p>Desde janeiro de 2026, a Lei 15.270/2025 criou um redutor que zera o IR de quem recebe até R$ 5.000 por mês. Entre R$ 5.000,01 e R$ 7.350, o imposto cai de forma gradual (redução de R$ 978,62 − 0,133145 × salário). Acima de R$ 7.350, vale a tabela progressiva normal:</p>
+<table><tr><th>Base de cálculo</th><th>Alíquota</th><th>Dedução</th></tr>
+<tr><td>Até R$ 2.428,80</td><td>isento</td><td>—</td></tr><tr><td>R$ 2.428,81 a R$ 2.826,65</td><td>7,5%</td><td>R$ 182,16</td></tr>
+<tr><td>R$ 2.826,66 a R$ 3.751,05</td><td>15%</td><td>R$ 394,16</td></tr><tr><td>R$ 3.751,06 a R$ 4.664,68</td><td>22,5%</td><td>R$ 675,49</td></tr>
+<tr><td>Acima de R$ 4.664,68</td><td>27,5%</td><td>R$ 908,73</td></tr></table>
+<p>A base é o salário menos o INSS e R$ 189,59 por dependente, ou o desconto simplificado de R$ 607,20, o que for melhor para você.</p>
+<h2>Perguntas frequentes</h2><h3>Quem ganha R$ 5.000 paga Imposto de Renda em 2026?</h3><p>Não. Com a Lei 15.270/2025, quem recebe até R$ 5.000 por mês tem o imposto retido zerado a partir de janeiro de 2026.</p><h3>O INSS é descontado antes do Imposto de Renda?</h3><p>Sim. O INSS é calculado sobre o salário bruto e depois abatido da base de cálculo do Imposto de Renda.</p><h3>Quanto desconta de INSS quem ganha um salário mínimo?</h3><p>Em 2026, o desconto sobre o salário mínimo de R$ 1.621,00 é de R$ 121,58 (7,5%).</p></main>
+<footer><p>Calculadora CLT · cálculos feitos no seu navegador, nada é enviado. Tabelas atualizadas em 2026-12-21.</p>
+<p><a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></p></footer>
+</body></html>

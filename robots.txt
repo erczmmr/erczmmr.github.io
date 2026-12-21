@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://erczmmr.github.io/sitemap.xml

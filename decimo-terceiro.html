@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de 13º Salário 2026: primeira e segunda parcela</title><meta name="description" content="Calcule seu 13º salário: valor da 1ª e da 2ª parcela, proporcional aos meses trabalhados, com INSS e IR. Grátis e sem cadastro.">
+<link rel="canonical" href="https://erczmmr.github.io/decimo-terceiro.html"><link rel="stylesheet" href="assets/style.css">
+<meta property="og:title" content="Calculadora de 13º Salário 2026: primeira e segunda parcela"><meta property="og:description" content="Calcule seu 13º salário: valor da 1ª e da 2ª parcela, proporcional aos meses trabalhados, com INSS e IR. Grátis e sem cadastro."><meta property="og:type" content="website"><meta property="og:url" content="https://erczmmr.github.io/decimo-terceiro.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quem foi demitido recebe 13º?","acceptedAnswer":{"@type":"Answer","text":"Sim, o 13º proporcional entra na rescisão, exceto na demissão por justa causa."}},{"@type":"Question","name":"A primeira parcela do 13º tem desconto?","acceptedAnswer":{"@type":"Answer","text":"Não. Os descontos de INSS e IR são todos feitos na segunda parcela."}},{"@type":"Question","name":"Quem trabalhou menos de 15 dias no mês conta aquele mês?","acceptedAnswer":{"@type":"Answer","text":"Não. Só entra no cálculo o mês com 15 dias ou mais de trabalho."}}]}</script></head><body>
+<header><a class="logo" href="./">Calculadora CLT</a><nav aria-label="Calculadoras"><a href="salario-liquido.html">Salário líquido</a><a href="rescisao.html">Rescisão</a><a href="ferias.html">Férias</a><a href="decimo-terceiro.html">13º salário</a><a href="hora-extra.html">Hora extra</a></nav></header>
+<main><h1>Calculadora de 13º salário</h1><p class="sub">Saiba o valor de cada parcela do décimo terceiro, cheio ou proporcional.</p>
+<section class="card" aria-label="Calculadora">
+<form id="calc"><label>Salário bruto (R$)<input type="number" name="sal" inputmode="decimal" step="0.01" min="0" value="3000" required></label>
+<label>Meses trabalhados no ano<input type="number" name="meses" inputmode="decimal" step="1" min="0" value="12"></label>
+<label>Dependentes no IR<input type="number" name="deps" inputmode="decimal" step="1" min="0" value="0"></label><button type="submit">Calcular</button></form>
+<div id="resultado" tabindex="-1" aria-live="polite" hidden></div>
+<p class="aviso">Estimativa com as tabelas oficiais de 2026. Não substitui o cálculo do RH ou de um contador.</p></section>
+<script src="assets/calc.js"></script><script>window.calcular=function (v) {
+    const r = CLT.decimoTerceiro(v.sal, v.meses, v.deps);
+    return { linhas: [['13º bruto', r.bruto], ['1ª parcela (até 30/11)', r.parcela1], ['INSS (na 2ª parcela)', -r.inss], ['Imposto de Renda (na 2ª parcela)', -r.irrf], ['2ª parcela (até 20/12)', r.parcela2], ['Total líquido', r.liquido, 1]] };
+  };</script><script src="assets/app.js"></script>
+<h2>Como o 13º é calculado</h2>
+<p>O 13º salário equivale a 1/12 do salário por mês trabalhado no ano. Cada mês só conta se você trabalhou pelo menos 15 dias nele. Médias de horas extras e comissões também entram.</p>
+<h2>Primeira e segunda parcela</h2>
+<p>A primeira parcela, paga até 30 de novembro, é metade do valor bruto, sem descontos. A segunda, paga até 20 de dezembro, traz todos os descontos: INSS e Imposto de Renda incidem sobre o valor total do 13º.</p>
+<h2>13º e a isenção do IR até R$ 5 mil</h2>
+<p>O 13º tem tributação exclusiva: o IR é calculado separado do salário do mês. A redução da Lei 15.270/2025 também vale para ele, então um 13º de até R$ 5.000 fica livre de imposto.</p>
+<h2>Perguntas frequentes</h2><h3>Quem foi demitido recebe 13º?</h3><p>Sim, o 13º proporcional entra na rescisão, exceto na demissão por justa causa.</p><h3>A primeira parcela do 13º tem desconto?</h3><p>Não. Os descontos de INSS e IR são todos feitos na segunda parcela.</p><h3>Quem trabalhou menos de 15 dias no mês conta aquele mês?</h3><p>Não. Só entra no cálculo o mês com 15 dias ou mais de trabalho.</p></main>
+<footer><p>Calculadora CLT · cálculos feitos no seu navegador, nada é enviado. Tabelas atualizadas em 2026-12-21.</p>
+<p><a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></p></footer>
+</body></html>

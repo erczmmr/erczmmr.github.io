@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de Rescisão CLT 2026: sem justa causa, pedido de demissão e acordo</title><meta name="description" content="Calcule sua rescisão trabalhista 2026: saldo de salário, aviso prévio, 13º e férias proporcionais, multa de 40% do FGTS. Grátis, sem cadastro.">
+<link rel="canonical" href="https://erczmmr.github.io/rescisao.html"><link rel="stylesheet" href="assets/style.css">
+<meta property="og:title" content="Calculadora de Rescisão CLT 2026: sem justa causa, pedido de demissão e acordo"><meta property="og:description" content="Calcule sua rescisão trabalhista 2026: saldo de salário, aviso prévio, 13º e férias proporcionais, multa de 40% do FGTS. Grátis, sem cadastro."><meta property="og:type" content="website"><meta property="og:url" content="https://erczmmr.github.io/rescisao.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quanto tempo a empresa tem para pagar a rescisão?","acceptedAnswer":{"@type":"Answer","text":"Até 10 dias corridos após o fim do contrato, em qualquer tipo de demissão. Se atrasar, deve pagar multa de um salário."}},{"@type":"Question","name":"Quem pede demissão recebe o FGTS?","acceptedAnswer":{"@type":"Answer","text":"Não pode sacar nem recebe multa. O saldo continua na conta e pode ser sacado em outras situações, como compra de imóvel ou aposentadoria."}},{"@type":"Question","name":"Como funciona a demissão por acordo?","acceptedAnswer":{"@type":"Answer","text":"Na demissão consensual, o trabalhador recebe metade do aviso prévio indenizado, multa de 20% do FGTS e pode sacar 80% do saldo, mas não tem seguro-desemprego."}}]}</script></head><body>
+<header><a class="logo" href="./">Calculadora CLT</a><nav aria-label="Calculadoras"><a href="salario-liquido.html">Salário líquido</a><a href="rescisao.html">Rescisão</a><a href="ferias.html">Férias</a><a href="decimo-terceiro.html">13º salário</a><a href="hora-extra.html">Hora extra</a></nav></header>
+<main><h1>Calculadora de rescisão trabalhista 2026</h1><p class="sub">Simule quanto você recebe ao sair da empresa, em qualquer tipo de demissão.</p>
+<section class="card" aria-label="Calculadora">
+<form id="calc"><label>Último salário bruto (R$)<input type="number" name="sal" inputmode="decimal" step="0.01" min="0" value="3000" required></label>
+<label>Data de admissão<input type="date" name="admissao" required></label>
+<label>Último dia trabalhado<input type="date" name="saida" required></label>
+<label>Motivo da saída<select name="tipo"><option value="sem_justa" selected>Demissão sem justa causa</option><option value="pedido">Pedido de demissão</option><option value="acordo">Acordo (demissão consensual)</option><option value="justa">Demissão por justa causa</option></select></label>
+<label>Aviso prévio<select name="aviso"><option value="indenizado" selected>Indenizado (não trabalhado)</option><option value="trabalhado">Trabalhado</option><option value="nao_cumprido">Não cumprido (pedido de demissão)</option></select></label>
+<label>Períodos de férias vencidas<input type="number" name="vencidas" inputmode="decimal" step="1" min="0" value="0"></label>
+<label>Saldo do FGTS (R$, opcional)<input type="number" name="fgts" inputmode="decimal" step="0.01" min="0" value=""></label>
+<label>Dependentes no IR<input type="number" name="deps" inputmode="decimal" step="1" min="0" value="0"></label><button type="submit">Calcular</button></form>
+<div id="resultado" tabindex="-1" aria-live="polite" hidden></div>
+<p class="aviso">Estimativa com as tabelas oficiais de 2026. Não substitui o cálculo do RH ou de um contador.</p></section>
+<script src="assets/calc.js"></script><script>window.calcular=function (v) {
+    const r = CLT.rescisao({ sal: v.sal, admissao: v.admissao, saida: v.saida, tipo: v.tipo, aviso: v.aviso, vencidas: v.vencidas, fgts: v.fgts > 0 ? v.fgts : null, deps: v.deps });
+    const l = [['Saldo de salário (' + r.saldoDias + ' dias)', r.saldo]];
+    if (r.aviso) l.push(['Aviso prévio indenizado (' + r.diasAviso + ' dias)', r.aviso]);
+    if (r.decimo) l.push(['13º proporcional (' + r.meses13 + '/12)', r.decimo]);
+    if (r.feriasProp) l.push(['Férias proporcionais (' + r.mesesFerias + '/12)', r.feriasProp]);
+    if (r.feriasVenc) l.push(['Férias vencidas', r.feriasVenc]);
+    if (r.terco) l.push(['1/3 sobre férias', r.terco]);
+    l.push(['INSS', -r.inss], ['Imposto de Renda', -r.irrf]);
+    if (r.descontoAviso) l.push(['Desconto do aviso não cumprido', -r.descontoAviso]);
+    l.push(['Total líquido da rescisão', r.liquido, 1]);
+    if (r.multaFgts) l.push(['Multa do FGTS (paga à parte)', r.multaFgts]);
+    if (r.saqueFgts) l.push(['Saque do FGTS liberado', r.saqueFgts]);
+    let nota = r.fgtsEstimado && r.multaFgts ? 'Saldo do FGTS estimado em 8% do salário por mês trabalhado. Informe o saldo real para um valor exato. ' : '';
+    if (r.seguroDesemprego) nota += 'Você pode ter direito ao seguro-desemprego.';
+    if (r.meses13 > 12) nota += ' Se o 13º deste ano já foi pago, ele não entra de novo.';
+    return { linhas: l, nota };
+  };</script><script src="assets/app.js"></script>
+<h2>O que entra na rescisão em cada caso</h2>
+<table><tr><th>Verba</th><th>Sem justa causa</th><th>Pedido de demissão</th><th>Acordo</th><th>Justa causa</th></tr>
+<tr><td>Saldo de salário</td><td>Sim</td><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+<tr><td>Aviso prévio indenizado</td><td>Sim</td><td>Não</td><td>Metade</td><td>Não</td></tr>
+<tr><td>13º proporcional</td><td>Sim</td><td>Sim</td><td>Sim</td><td>Não</td></tr>
+<tr><td>Férias proporcionais + 1/3</td><td>Sim</td><td>Sim</td><td>Sim</td><td>Não</td></tr>
+<tr><td>Férias vencidas + 1/3</td><td>Sim</td><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+<tr><td>Multa do FGTS</td><td>40%</td><td>Não</td><td>20%</td><td>Não</td></tr>
+<tr><td>Saque do FGTS</td><td>100%</td><td>Não</td><td>80%</td><td>Não</td></tr>
+<tr><td>Seguro-desemprego</td><td>Sim</td><td>Não</td><td>Não</td><td>Não</td></tr></table>
+<h2>Como funciona o aviso prévio</h2>
+<p>O aviso prévio é de 30 dias, mais 3 dias por ano completo de empresa, até o máximo de 90 dias (Lei 12.506/2011). Quando é indenizado, esses dias contam como tempo de serviço: aumentam o 13º e as férias proporcionais. No acordo, o aviso indenizado cai pela metade. No pedido de demissão, quem não cumpre o aviso pode ter um salário descontado.</p>
+<h2>Regra dos 15 dias</h2>
+<p>Para o 13º e as férias proporcionais, cada mês só conta se você trabalhou 15 dias ou mais nele.</p>
+<h2>Prazo de pagamento</h2>
+<p>A empresa tem até 10 dias corridos, contados do fim do contrato, para pagar a rescisão. O atraso gera multa de um salário a favor do trabalhador (art. 477 da CLT).</p>
+<h2>Perguntas frequentes</h2><h3>Quanto tempo a empresa tem para pagar a rescisão?</h3><p>Até 10 dias corridos após o fim do contrato, em qualquer tipo de demissão. Se atrasar, deve pagar multa de um salário.</p><h3>Quem pede demissão recebe o FGTS?</h3><p>Não pode sacar nem recebe multa. O saldo continua na conta e pode ser sacado em outras situações, como compra de imóvel ou aposentadoria.</p><h3>Como funciona a demissão por acordo?</h3><p>Na demissão consensual, o trabalhador recebe metade do aviso prévio indenizado, multa de 20% do FGTS e pode sacar 80% do saldo, mas não tem seguro-desemprego.</p></main>
+<footer><p>Calculadora CLT · cálculos feitos no seu navegador, nada é enviado. Tabelas atualizadas em 2026-12-21.</p>
+<p><a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></p></footer>
+</body></html>

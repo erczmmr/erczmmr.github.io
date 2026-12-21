@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de Férias 2026: valor líquido com 1/3 e venda de 10 dias</title><meta name="description" content="Calcule o valor das suas férias 2026: 1/3 constitucional, abono de 10 dias, INSS e IR com a isenção até R$ 5 mil. Grátis e sem cadastro.">
+<link rel="canonical" href="https://erczmmr.github.io/ferias.html"><link rel="stylesheet" href="assets/style.css">
+<meta property="og:title" content="Calculadora de Férias 2026: valor líquido com 1/3 e venda de 10 dias"><meta property="og:description" content="Calcule o valor das suas férias 2026: 1/3 constitucional, abono de 10 dias, INSS e IR com a isenção até R$ 5 mil. Grátis e sem cadastro."><meta property="og:type" content="website"><meta property="og:url" content="https://erczmmr.github.io/ferias.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Vender 10 dias de férias vale a pena?","acceptedAnswer":{"@type":"Answer","text":"Financeiramente, sim: o abono e seu terço não têm desconto de INSS nem de Imposto de Renda. Em troca, você descansa 20 dias em vez de 30."}},{"@type":"Question","name":"Férias têm desconto de Imposto de Renda em 2026?","acceptedAnswer":{"@type":"Answer","text":"Têm, mas quem recebe até R$ 5.000 por mês fica isento pela nova regra da Lei 15.270/2025."}},{"@type":"Question","name":"Posso dividir as férias?","acceptedAnswer":{"@type":"Answer","text":"Sim, em até três períodos, se o empregado concordar: um deles com pelo menos 14 dias e os outros com pelo menos 5 dias cada."}}]}</script></head><body>
+<header><a class="logo" href="./">Calculadora CLT</a><nav aria-label="Calculadoras"><a href="salario-liquido.html">Salário líquido</a><a href="rescisao.html">Rescisão</a><a href="ferias.html">Férias</a><a href="decimo-terceiro.html">13º salário</a><a href="hora-extra.html">Hora extra</a></nav></header>
+<main><h1>Calculadora de férias 2026</h1><p class="sub">Veja quanto você recebe de férias, com o terço constitucional e a opção de vender 10 dias.</p>
+<section class="card" aria-label="Calculadora">
+<form id="calc"><label>Salário bruto (R$)<input type="number" name="sal" inputmode="decimal" step="0.01" min="0" value="3000" required></label>
+<label>Dias de férias<input type="number" name="dias" inputmode="decimal" step="1" min="0" value="30"></label>
+<label>Dependentes no IR<input type="number" name="deps" inputmode="decimal" step="1" min="0" value="0"></label>
+<label class="check"><input type="checkbox" name="vender"> Vender 10 dias (abono pecuniário)</label><button type="submit">Calcular</button></form>
+<div id="resultado" tabindex="-1" aria-live="polite" hidden></div>
+<p class="aviso">Estimativa com as tabelas oficiais de 2026. Não substitui o cálculo do RH ou de um contador.</p></section>
+<script src="assets/calc.js"></script><script>window.calcular=function (v) {
+    const r = CLT.ferias(v.sal, Math.min(30, v.dias || 30), v.vender, v.deps);
+    const l = [['Férias', r.ferias], ['1/3 de férias', r.terco]];
+    if (r.abono) l.push(['Abono pecuniário (10 dias)', r.abono], ['1/3 do abono', r.tercoAbono]);
+    l.push(['INSS', -r.inss], ['Imposto de Renda', -r.irrf], ['Valor líquido', r.liquido, 1]);
+    return { linhas: l, nota: r.abono ? 'O abono pecuniário não tem desconto de INSS nem de IR.' : '' };
+  };</script><script src="assets/app.js"></script>
+<h2>Como calcular as férias</h2>
+<p>O valor das férias é o salário proporcional aos dias de descanso, mais um terço (1/3) garantido pela Constituição. Sobre esse total incidem INSS e Imposto de Renda. Médias de horas extras e adicionais habituais também entram no cálculo.</p>
+<h2>Vender 10 dias de férias</h2>
+<p>Você pode converter até 1/3 das férias (10 dias) em dinheiro: é o abono pecuniário. Ele também recebe o adicional de 1/3 e não sofre desconto de INSS nem de Imposto de Renda. O pedido deve ser feito até 15 dias antes do fim do período aquisitivo.</p>
+<h2>Quando as férias devem ser pagas</h2>
+<p>O pagamento deve sair até 2 dias antes do início das férias (art. 145 da CLT).</p>
+<h2>Perguntas frequentes</h2><h3>Vender 10 dias de férias vale a pena?</h3><p>Financeiramente, sim: o abono e seu terço não têm desconto de INSS nem de Imposto de Renda. Em troca, você descansa 20 dias em vez de 30.</p><h3>Férias têm desconto de Imposto de Renda em 2026?</h3><p>Têm, mas quem recebe até R$ 5.000 por mês fica isento pela nova regra da Lei 15.270/2025.</p><h3>Posso dividir as férias?</h3><p>Sim, em até três períodos, se o empregado concordar: um deles com pelo menos 14 dias e os outros com pelo menos 5 dias cada.</p></main>
+<footer><p>Calculadora CLT · cálculos feitos no seu navegador, nada é enviado. Tabelas atualizadas em 2026-12-21.</p>
+<p><a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></p></footer>
+</body></html>
