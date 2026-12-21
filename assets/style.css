@@ -32,3 +32,6 @@ main > table { width: 100%; border-collapse: collapse; background: var(--card); 
 main > table th, main > table td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; }
 main > table th { background: #eef2f0; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.botao { display: inline-block; background: var(--accent); color: #fff; font-weight: 700; padding: 12px 22px; border-radius: 8px; text-decoration: none; }
+.botao:hover { background: #095c42; }
+.cta { background: #eef7f3; border: 1px solid #cfe7dc; border-radius: 12px; padding: 14px 18px; }

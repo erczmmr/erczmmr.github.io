@@ -13,6 +13,7 @@
 <label>Horas extras a 100%<input type="number" name="h100" inputmode="decimal" step="0.5" min="0" value="0"></label><button type="submit">Calcular</button></form>
 <div id="resultado" tabindex="-1" aria-live="polite" hidden></div>
 <p class="aviso">Estimativa com as tabelas oficiais de 2026. Não substitui o cálculo do RH ou de um contador.</p></section>
+<p class="cta">Quer conferir tudo com calma? O <a href="guia.html">Guia do Trabalhador CLT 2026</a> explica cada linha do holerite e da rescisão, com modelos de mensagem para o RH.</p>
 <script src="assets/calc.js"></script><script>window.calcular=function (v) {
     const r = CLT.horaExtra(v.sal, Number(v.jornada), v.h50, v.h100);
     return { linhas: [['Valor da hora normal', r.valorHora], ['Horas extras a 50%', r.extra50], ['Horas extras a 100%', r.extra100], ['Total de horas extras', r.total, 1]],
@@ -25,5 +26,5 @@
 <p>A CLT permite até 2 horas extras por dia, salvo exceções previstas em lei ou acordo.</p>
 <h2>Perguntas frequentes</h2><h3>Qual a jornada mensal de quem trabalha 44 horas por semana?</h3><p>220 horas por mês, número usado pela maioria das empresas para calcular o valor da hora.</p><h3>Hora extra tem desconto de INSS e IR?</h3><p>Sim. As horas extras somam-se ao salário do mês e entram na base do INSS e do Imposto de Renda.</p></main>
 <footer><p>Calculadora CLT · cálculos feitos no seu navegador, nada é enviado. Tabelas atualizadas em 2026-12-21.</p>
-<p><a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></p></footer>
+<p><a href="guia.html">Guia em PDF</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></p></footer>
 </body></html>

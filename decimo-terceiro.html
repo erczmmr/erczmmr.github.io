@@ -12,6 +12,7 @@
 <label>Dependentes no IR<input type="number" name="deps" inputmode="decimal" step="1" min="0" value="0"></label><button type="submit">Calcular</button></form>
 <div id="resultado" tabindex="-1" aria-live="polite" hidden></div>
 <p class="aviso">Estimativa com as tabelas oficiais de 2026. Não substitui o cálculo do RH ou de um contador.</p></section>
+<p class="cta">Quer conferir tudo com calma? O <a href="guia.html">Guia do Trabalhador CLT 2026</a> explica cada linha do holerite e da rescisão, com modelos de mensagem para o RH.</p>
 <script src="assets/calc.js"></script><script>window.calcular=function (v) {
     const r = CLT.decimoTerceiro(v.sal, v.meses, v.deps);
     return { linhas: [['13º bruto', r.bruto], ['1ª parcela (até 30/11)', r.parcela1], ['INSS (na 2ª parcela)', -r.inss], ['Imposto de Renda (na 2ª parcela)', -r.irrf], ['2ª parcela (até 20/12)', r.parcela2], ['Total líquido', r.liquido, 1]] };
@@ -24,5 +25,5 @@
 <p>O 13º tem tributação exclusiva: o IR é calculado separado do salário do mês. A redução da Lei 15.270/2025 também vale para ele, então um 13º de até R$ 5.000 fica livre de imposto.</p>
 <h2>Perguntas frequentes</h2><h3>Quem foi demitido recebe 13º?</h3><p>Sim, o 13º proporcional entra na rescisão, exceto na demissão por justa causa.</p><h3>A primeira parcela do 13º tem desconto?</h3><p>Não. Os descontos de INSS e IR são todos feitos na segunda parcela.</p><h3>Quem trabalhou menos de 15 dias no mês conta aquele mês?</h3><p>Não. Só entra no cálculo o mês com 15 dias ou mais de trabalho.</p></main>
 <footer><p>Calculadora CLT · cálculos feitos no seu navegador, nada é enviado. Tabelas atualizadas em 2026-12-21.</p>
-<p><a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></p></footer>
+<p><a href="guia.html">Guia em PDF</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></p></footer>
 </body></html>

@@ -12,6 +12,7 @@
 <label>Outros descontos (R$)<input type="number" name="outros" inputmode="decimal" step="0.01" min="0" value="0"></label><button type="submit">Calcular</button></form>
 <div id="resultado" tabindex="-1" aria-live="polite" hidden></div>
 <p class="aviso">Estimativa com as tabelas oficiais de 2026. Não substitui o cálculo do RH ou de um contador.</p></section>
+<p class="cta">Quer conferir tudo com calma? O <a href="guia.html">Guia do Trabalhador CLT 2026</a> explica cada linha do holerite e da rescisão, com modelos de mensagem para o RH.</p>
 <script src="assets/calc.js"></script><script>window.calcular=function (v) {
     const r = CLT.salarioLiquido(v.bruto, v.deps, v.outros);
     return { linhas: [['Salário bruto', r.bruto], ['INSS', -r.inss], ['Imposto de Renda', -r.irrf], ['Outros descontos', -r.outros], ['Salário líquido', r.liquido, 1]],
@@ -34,5 +35,5 @@
 <p>A base é o salário menos o INSS e R$ 189,59 por dependente, ou o desconto simplificado de R$ 607,20, o que for melhor para você.</p>
 <h2>Perguntas frequentes</h2><h3>Quem ganha R$ 5.000 paga Imposto de Renda em 2026?</h3><p>Não. Com a Lei 15.270/2025, quem recebe até R$ 5.000 por mês tem o imposto retido zerado a partir de janeiro de 2026.</p><h3>O INSS é descontado antes do Imposto de Renda?</h3><p>Sim. O INSS é calculado sobre o salário bruto e depois abatido da base de cálculo do Imposto de Renda.</p><h3>Quanto desconta de INSS quem ganha um salário mínimo?</h3><p>Em 2026, o desconto sobre o salário mínimo de R$ 1.621,00 é de R$ 121,58 (7,5%).</p></main>
 <footer><p>Calculadora CLT · cálculos feitos no seu navegador, nada é enviado. Tabelas atualizadas em 2026-12-21.</p>
-<p><a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></p></footer>
+<p><a href="guia.html">Guia em PDF</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></p></footer>
 </body></html>

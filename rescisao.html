@@ -17,6 +17,7 @@
 <label>Dependentes no IR<input type="number" name="deps" inputmode="decimal" step="1" min="0" value="0"></label><button type="submit">Calcular</button></form>
 <div id="resultado" tabindex="-1" aria-live="polite" hidden></div>
 <p class="aviso">Estimativa com as tabelas oficiais de 2026. Não substitui o cálculo do RH ou de um contador.</p></section>
+<p class="cta">Quer conferir tudo com calma? O <a href="guia.html">Guia do Trabalhador CLT 2026</a> explica cada linha do holerite e da rescisão, com modelos de mensagem para o RH.</p>
 <script src="assets/calc.js"></script><script>window.calcular=function (v) {
     const r = CLT.rescisao({ sal: v.sal, admissao: v.admissao, saida: v.saida, tipo: v.tipo, aviso: v.aviso, vencidas: v.vencidas, fgts: v.fgts > 0 ? v.fgts : null, deps: v.deps });
     const l = [['Saldo de salário (' + r.saldoDias + ' dias)', r.saldo]];
@@ -53,5 +54,5 @@
 <p>A empresa tem até 10 dias corridos, contados do fim do contrato, para pagar a rescisão. O atraso gera multa de um salário a favor do trabalhador (art. 477 da CLT).</p>
 <h2>Perguntas frequentes</h2><h3>Quanto tempo a empresa tem para pagar a rescisão?</h3><p>Até 10 dias corridos após o fim do contrato, em qualquer tipo de demissão. Se atrasar, deve pagar multa de um salário.</p><h3>Quem pede demissão recebe o FGTS?</h3><p>Não pode sacar nem recebe multa. O saldo continua na conta e pode ser sacado em outras situações, como compra de imóvel ou aposentadoria.</p><h3>Como funciona a demissão por acordo?</h3><p>Na demissão consensual, o trabalhador recebe metade do aviso prévio indenizado, multa de 20% do FGTS e pode sacar 80% do saldo, mas não tem seguro-desemprego.</p></main>
 <footer><p>Calculadora CLT · cálculos feitos no seu navegador, nada é enviado. Tabelas atualizadas em 2026-12-21.</p>
-<p><a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></p></footer>
+<p><a href="guia.html">Guia em PDF</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></p></footer>
 </body></html>
