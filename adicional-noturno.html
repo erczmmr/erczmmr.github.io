@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de Adicional Noturno 2026: 20%, hora reduzida e rural 25%</title><meta name="description" content="Calcule o adicional noturno de 20% com a hora reduzida de 52min30s, ou de 25% para trabalhador rural. Grátis e sem cadastro.">
+<link rel="canonical" href="https://erczmmr.github.io/adicional-noturno.html"><link rel="stylesheet" href="assets/style.css">
+<meta property="og:title" content="Calculadora de Adicional Noturno 2026: 20%, hora reduzida e rural 25%"><meta property="og:description" content="Calcule o adicional noturno de 20% com a hora reduzida de 52min30s, ou de 25% para trabalhador rural. Grátis e sem cadastro."><meta property="og:type" content="website"><meta property="og:url" content="https://erczmmr.github.io/adicional-noturno.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quem trabalha depois das 5h continua recebendo adicional noturno?","acceptedAnswer":{"@type":"Answer","text":"Sim, quando a jornada foi cumprida inteira no período noturno e continuou depois das 5h (Súmula 60, II, do TST). Some essas horas na calculadora. Na escala 12x36 da CLT, a prorrogação já é considerada compensada pelo pagamento mensal (art. 59-A)."}},{"@type":"Question","name":"O adicional noturno entra no 13º e nas férias?","acceptedAnswer":{"@type":"Answer","text":"Sim, se for pago com habitualidade. Nesse caso, ele integra o salário para todos os efeitos (Súmula 60, I, do TST)."}},{"@type":"Question","name":"O adicional noturno tem desconto de INSS e Imposto de Renda?","acceptedAnswer":{"@type":"Answer","text":"Sim. Ele soma ao salário do mês e entra na base de cálculo dos dois descontos."}}]}</script></head><body>
+<header><a class="logo" href="./">Calculadora CLT</a><nav aria-label="Calculadoras"><a href="salario-liquido.html">Salário líquido</a><a href="rescisao.html">Rescisão</a><a href="ferias.html">Férias</a><a href="decimo-terceiro.html">13º salário</a><a href="hora-extra.html">Hora extra</a><a href="adicional-noturno.html">Adicional noturno</a></nav></header>
+<main><h1>Calculadora de adicional noturno</h1><p class="sub">Descubra quanto você deve receber a mais pelas horas trabalhadas à noite, já com a hora noturna reduzida.</p>
+<section class="card" aria-label="Calculadora">
+<form id="calc"><label>Salário bruto (R$)<input type="number" name="sal" inputmode="decimal" step="0.01" min="0" value="2200" required></label>
+<label>Jornada mensal (horas)<select name="jornada"><option value="220" selected>220 h (44 h/semana)</option><option value="200">200 h (40 h/semana)</option><option value="180">180 h (36 h/semana)</option><option value="150">150 h (30 h/semana)</option></select></label>
+<label>Tipo de trabalho<select name="tipo"><option value="urbano" selected>Urbano ou doméstico (22h às 5h)</option><option value="rural">Rural (21h às 5h na lavoura, 20h às 4h na pecuária)</option></select></label>
+<label>Horas noturnas no mês, contadas no relógio<input type="number" name="horas" inputmode="decimal" step="0.01" min="0" value="154" required></label>
+<label>Percentual da convenção coletiva, se for maior que o da lei (%)<input type="number" name="pct" inputmode="decimal" step="0.01" min="0" value="0"></label><button type="submit">Calcular</button></form>
+<div id="resultado" tabindex="-1" aria-live="polite" hidden></div>
+<p class="aviso">Estimativa com as tabelas oficiais de 2026. Não substitui o cálculo do RH ou de um contador.</p></section>
+<p class="cta">Quer conferir tudo com calma? O <a href="guia.html">Guia do Trabalhador CLT 2026</a> explica cada linha do holerite e da rescisão, com modelos de mensagem para o RH.</p>
+<script src="assets/calc.js"></script><script>window.calcular=function (v) {
+    const r = CLT.adicionalNoturno(v.sal, Number(v.jornada), v.horas, v.tipo === 'rural', v.pct);
+    const n = (x) => x.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+    return { linhas: [['Valor da hora normal', r.valorHora], ['Percentual aplicado', n(r.pct) + '%'], ['Horas noturnas a pagar', n(r.horasPagas) + ' h'], ['Adicional por hora noturna', r.porHora], ['Adicional noturno no mês', r.total, 1]],
+      nota: 'Valor bruto, antes de INSS e IR, a somar ao salário. Não inclui horas extras nem o reflexo no descanso semanal (DSR).' };
+  };</script><script src="assets/app.js"></script>
+<h2>Como calcular o adicional noturno</h2>
+<ol><li>Divida o salário pela jornada mensal para achar o valor da hora normal.</li>
+<li>Converta as horas do relógio em horas noturnas: multiplique por 60 e divida por 52,5. No trabalho rural, pule esta etapa.</li>
+<li>Multiplique o valor da hora pelo percentual do adicional e pelo número de horas noturnas.</li></ol>
+<p>Exemplo: salário de R$ 2.200 e jornada de 220 horas dão R$ 10 por hora. Quem trabalha das 22h às 5h em 22 noites soma 154 horas no relógio, que valem 176 horas noturnas. O adicional é de R$ 10 × 20% × 176 = <strong>R$ 352</strong> no mês.</p>
+<h2>Horário noturno e percentual mínimo</h2>
+<table><tr><th>Trabalho</th><th>Horário noturno</th><th>Adicional mínimo</th><th>Duração da hora</th></tr>
+<tr><td>Urbano (CLT, art. 73)</td><td>22h às 5h</td><td>20%</td><td>52min30s</td></tr>
+<tr><td>Doméstico (LC 150/2015, art. 14)</td><td>22h às 5h</td><td>20%</td><td>52min30s</td></tr>
+<tr><td>Rural, lavoura (Lei 5.889/1973, art. 7º)</td><td>21h às 5h</td><td>25%</td><td>60min</td></tr>
+<tr><td>Rural, pecuária (Lei 5.889/1973, art. 7º)</td><td>20h às 4h</td><td>25%</td><td>60min</td></tr></table>
+<p>A convenção coletiva da categoria pode garantir um percentual maior. Nesse caso, informe o percentual na calculadora.</p>
+<h2>O que é a hora noturna reduzida</h2>
+<p>Para o trabalhador urbano e o doméstico, cada 52 minutos e 30 segundos de trabalho noturno contam como uma hora inteira. Por isso, as 7 horas entre 22h e 5h valem 8 horas. Se a contagem reduzida fizer você passar da sua jornada, o excedente é hora extra, que esta calculadora não soma.</p>
+<h2>Perguntas frequentes</h2><h3>Quem trabalha depois das 5h continua recebendo adicional noturno?</h3><p>Sim, quando a jornada foi cumprida inteira no período noturno e continuou depois das 5h (Súmula 60, II, do TST). Some essas horas na calculadora. Na escala 12x36 da CLT, a prorrogação já é considerada compensada pelo pagamento mensal (art. 59-A).</p><h3>O adicional noturno entra no 13º e nas férias?</h3><p>Sim, se for pago com habitualidade. Nesse caso, ele integra o salário para todos os efeitos (Súmula 60, I, do TST).</p><h3>O adicional noturno tem desconto de INSS e Imposto de Renda?</h3><p>Sim. Ele soma ao salário do mês e entra na base de cálculo dos dois descontos.</p></main>
+<footer><p>Calculadora CLT · cálculos feitos no seu navegador, nada é enviado. Tabelas atualizadas em 2026-12-24.</p>
+<p><a href="guia.html">Guia em PDF</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a></p></footer>
+</body></html>

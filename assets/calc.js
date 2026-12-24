@@ -62,6 +62,13 @@
     return { valorHora: r2(vh), extra50: r2(v50), extra100: r2(v100), total: r2(v50 + v100) };
   }
 
+  // horas = horas no relógio; urbano/doméstico: 20% e hora de 52min30s; rural: 25% e hora de 60min
+  function adicionalNoturno(sal, jornada = 220, horas = 0, rural = false, pctConvencao = 0) {
+    const pct = Math.max(rural ? 25 : 20, pctConvencao);
+    const vh = sal / jornada, horasPagas = rural ? horas : horas * 60 / 52.5;
+    return { valorHora: r2(vh), pct, horasPagas: r2(horasPagas), porHora: r2(vh * pct / 100), total: r2(vh * pct / 100 * horasPagas) };
+  }
+
   // ---- rescisão ----
   const D = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); };
   const addDays = (dt, n) => new Date(dt.getTime() + n * 86400000);
@@ -138,6 +145,6 @@
     };
   }
 
-  const api = { T, inss, irrf, salarioLiquido, ferias, decimoTerceiro, horaExtra, rescisao, meses13, mesesFerias, anosCompletos };
+  const api = { T, inss, irrf, salarioLiquido, ferias, decimoTerceiro, horaExtra, adicionalNoturno, rescisao, meses13, mesesFerias, anosCompletos };
   if (typeof module !== 'undefined') module.exports = api; else root.CLT = api;
 })(this);

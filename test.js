@@ -17,6 +17,13 @@ eq(C.ferias(3000).terco, 1000, 'terco ferias');
 eq(C.ferias(3000, 30, true).abono, 1000, 'abono 10 dias');
 eq(C.horaExtra(2200, 220, 10).extra50, 150, 'hora extra 50');
 
+// adicional noturno
+eq(C.adicionalNoturno(2200, 220, 7).horasPagas, 8, '7h no relogio = 8h noturnas');
+eq(C.adicionalNoturno(2200, 220, 154).total, 352, 'noturno urbano 20%');
+eq(C.adicionalNoturno(2200, 220, 154, true).total, 385, 'noturno rural 25% sem hora reduzida');
+eq(C.adicionalNoturno(2200, 220, 154, false, 35).total, 616, 'noturno convencao 35%');
+eq(C.adicionalNoturno(2200, 220, 154, false, 10).total, 352, 'convencao menor nao reduz o minimo legal');
+
 // rescisão sem justa causa, aviso indenizado
 const r = C.rescisao({ sal: 3000, admissao: '2023-03-10', saida: '2026-12-21', tipo: 'sem_justa', aviso: 'indenizado', fgts: 10000 });
 eq(r.anos, 3, 'anos'); eq(r.diasAviso, 39, 'aviso 39 dias');
